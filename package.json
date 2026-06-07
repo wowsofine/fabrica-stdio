@@ -27,12 +27,14 @@
   "scripts": {
     "build": "tsc && shx chmod +x dist/*.js",
     "prepare": "npm run build",
+    "test": "npm run build && node scripts/smoke-cli.mjs",
     "watch": "tsc --watch"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.0.1"
   },
   "devDependencies": {
+    "@types/node": "^22.15.21",
     "shx": "^0.3.4",
     "typescript": "^5.6.2"
   }

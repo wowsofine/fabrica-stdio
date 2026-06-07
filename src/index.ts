@@ -6,6 +6,10 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from '@modelcontextprotocol/sdk/types.js';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { version: CLI_VERSION } = require('../package.json') as { version: string };
 
 const FABRICA_GATEWAY_URL = process.env.FABRICA_GATEWAY_URL || 'https://app.fabrica.work/api/mcp';
 let FABRICA_BEARER_TOKEN = '';
@@ -199,7 +203,8 @@ Fabrica Bridge CLI Usage:
     Install Fabrica Bridge for a supported client (claude, cursor, windsurf) with the given UTBID.
 
 Options:
-  --help    Show this help message.
+  --help, -h       Show this help message.
+  --version, -v    Show the installed CLI version.
 
 Examples:
   ${cmd} server <UTBID>
@@ -211,8 +216,13 @@ Examples:
 const argv = process.argv.slice(2); // Remove node and script path
 const command = argv[0]; // Extract the command (server or cli)
 
-// Show help if no command, or --help is provided as the only argument
-if (!command || command === '--help') {
+// Show help/version for top-level flags before command dispatch.
+if (command === '--version' || command === '-v') {
+  console.log(CLI_VERSION);
+  process.exit(0);
+}
+
+if (!command || command === '--help' || command === '-h') {
   printHelp();
   process.exit(0);
 }
@@ -269,4 +279,3 @@ if (command === 'server') {
   log(`Error: Invalid command "${command}". Please specify either "server" or "cli".`);
   process.exit(1);
 }
-
